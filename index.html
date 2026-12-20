@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPP Disha — Campus Guide (Prototype)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Sans',sans-serif;background:#eef2f7;color:#0b2a4a}
+header{background:#0b2a4a;color:#fff;padding:18px 20px 14px;border-bottom:8px solid #ff7a00}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:52px;height:52px;border-radius:50%;background:#ff7a00;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#0b2a4a}
+h1{margin:0;font-size:28px;letter-spacing:.5px}.tag{margin:2px 0 0;color:#ffd9b3;font-size:15px}
+main{max-width:560px;margin:0 auto;padding:18px}
+.here{background:#fff;border:2px solid #ff7a00;border-radius:14px;padding:14px 16px;font-size:18px}
+.lang{display:flex;gap:8px;margin:14px 0}.lang button{flex:1;padding:12px;border-radius:10px;border:2px solid #0b2a4a;background:#fff;font-size:17px;font-weight:bold;color:#0b2a4a;cursor:pointer}
+.lang button.on{background:#0b2a4a;color:#fff}
+input[type=search],#q{width:100%;padding:15px;font-size:18px;border:2px solid #0b2a4a;border-radius:12px}
+.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.dest button{padding:16px 10px;border-radius:12px;border:none;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;background:#e6f4ee;border:2px solid #147a5c;border-radius:12px;padding:13px 16px;font-size:17px;font-weight:bold}
+#route{background:#fff;border-radius:14px;padding:18px;margin-top:16px;border:2px solid #d7e3f2}
+#route h2{margin:0 0 10px;font-size:22px}#route ol{margin:0;padding-left:24px;font-size:18px;line-height:1.55}
+.speak{width:100%;margin-top:14px;padding:15px;border:none;border-radius:12px;background:#ff7a00;color:#fff;font-size:18px;font-weight:bold;cursor:pointer}
+.foot{font-size:13px;color:#5a6b80;text-align:center;margin:18px 0}
+.toggle input[type=checkbox]{width:26px;height:26px;flex:0 0 26px;margin:0;accent-color:#147a5c}.toggle span{flex:1}
+</style></head><body>
+<header><div class="logo"><div class="mark">➤</div><div>
+<h1>VPP DISHA</h1><p class="tag">One campus. One identity. One way.</p></div></div></header>
+<main>
+<div class="here">📍 <b id="here">You are here: Main Gate</b></div>
+<div class="lang">
+<button id="l-en" class="on" onclick="setLang('en')">English</button>
+<button id="l-hi" onclick="setLang('hi')">हिंदी</button>
+<button id="l-mr" onclick="setLang('mr')">मराठी</button></div>
+<input id="q" placeholder="Search room / department…" oninput="filterDest()">
+<div class="dest" id="dest"></div>
+<label class="toggle"><input type="checkbox" id="sf" onchange="showRoute()"> ♿ <span id="sflabel">Step-free route only (lift, no stairs)</span></label>
+<div id="route"></div>
+<button class="speak" onclick="speak()">🔊 <span id="speaklabel">Listen to directions</span></button>
+<p class="foot">Prototype with labelled sample campus data · No login · Works offline after first load · Team Panda, QUASAR 5.0 PS-05</p>
+</main>
+<script>
+const D=[
+{id:'comp',icon:'💻',color:'#0b5cad',name:{en:'Computer Engg',hi:'कंप्यूटर विभाग',mr:'संगणक विभाग'},place:'Block A · Floor 2 · A-2-204',
+ steps:{en:['Go straight towards Admin building','Follow the orange band →','Take stairs to Floor 2','Room A-2-204 on your left ✓'],
+        hi:['सीधे Admin building की ओर चलें','Orange band follow करें →','सीढ़ियों से Floor 2 पर जाएं','बाईं ओर Room A-2-204 ✓'],
+        mr:['सरळ Admin इमारतीकडे जा','Orange band follow करा →','पायऱ्यांनी Floor 2 वर जा','डावीकडे Room A-2-204 ✓']},
+ sf:{en:['Go straight towards Admin building','Follow the green step-free band →','Take the lift to Floor 2','Room A-2-204 on your left ✓'],
+     hi:['सीधे Admin building की ओर चलें','Green step-free band follow करें →','Lift से Floor 2 पर जाएं','बाईं ओर Room A-2-204 ✓'],
+     mr:['सरळ Admin इमारतीकडे जा','Green step-free band follow करा →','Lift ने Floor 2 वर जा','डावीकडे Room A-2-204 ✓']}},
+{id:'lib',icon:'📚',color:'#147a5c',name:{en:'Library',hi:'पुस्तकालय',mr:'ग्रंथालय'},place:'Central Block · Ground Floor',
+ steps:{en:['Go straight past Admin building','Turn left at the orange sign ↑','Library entrance facing the garden ✓'],
+        hi:['Admin building से आगे सीधे चलें','Orange sign पर बाएं मुड़ें ↑','बगीचे की ओर Library का प्रवेश ✓'],
+        mr:['Admin इमारतीपुढे सरळ जा','Orange sign वर डावीकडे वळा ↑','बागेकडे ग्रंथालयाचा प्रवेश ✓']},
+ sf:null},
+{id:'office',icon:'🏛',color:'#7b2d8b',name:{en:'Office / Admin',hi:'कार्यालय',mr:'कार्यालय'},place:'Admin Block · Ground Floor',
+ steps:{en:['Go straight from Main Gate','Admin building is the first building','Office counter on Ground Floor ✓'],
+        hi:['Main Gate से सीधे चलें','Admin पहली building है','Ground Floor पर office counter ✓'],
+        mr:['Main Gate पासून सरळ जा','Admin ही पहिली इमारत आहे','Ground Floor वर office counter ✓']},
+ sf:null},
+{id:'canteen',icon:'🍽',color:'#c2570a',name:{en:'Canteen',hi:'कैंटीन',mr:'कॅन्टीन'},place:'Near Block B · Ground Floor',
+ steps:{en:['Follow orange band towards Block B','Turn right after Library','Canteen entrance with orange band ✓'],
+        hi:['Orange band से Block B की ओर चलें','Library के बाद दाएं मुड़ें','Orange band वाला Canteen प्रवेश ✓'],
+        mr:['Orange band ने Block B कडे जा','ग्रंथालयानंतर उजवीकडे वळा','Orange band असलेला कॅन्टीन प्रवेश ✓']},
+ sf:null}];
+let lang='en',cur='comp';
+const hereT={en:'You are here: Main Gate',hi:'आप यहाँ हैं: Main Gate',mr:'तुम्ही येथे आहात: Main Gate'};
+const sfT={en:'Step-free route only (lift, no stairs)',hi:'केवल step-free रास्ता (lift, सीढ़ियाँ नहीं)',mr:'फक्त step-free मार्ग (lift, पायऱ्या नाहीत)'};
+const spT={en:'Listen to directions',hi:'रास्ता सुनें',mr:'मार्ग ऐका'};
+function renderDest(){document.getElementById('dest').innerHTML=D.map(d=>
+`<button data-name="${d.name.en.toLowerCase()}" style="background:${d.color}" onclick="cur='${d.id}';showRoute()">${d.icon} ${d.name[lang]}<br><small>${d.place}</small></button>`).join('')}
+function filterDest(){const q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('#dest button').forEach(b=>b.style.display=b.dataset.name.includes(q)?'':'none')}
+function showRoute(){const d=D.find(x=>x.id===cur);const sf=document.getElementById('sf').checked;
+const steps=(sf&&d.sf)?d.sf[lang]:d.steps[lang];
+document.getElementById('route').innerHTML=`<h2>${d.icon} ${d.name[lang]}</h2><p><b>${d.place}</b>${sf?' · ♿ step-free':''}</p><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`}
+function setLang(l){lang=l;['en','hi','mr'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
+document.getElementById('here').textContent=hereT[l];document.getElementById('sflabel').textContent=sfT[l];
+document.getElementById('speaklabel').textContent=spT[l];renderDest();showRoute()}
+function speak(){const d=D.find(x=>x.id===cur);const sf=document.getElementById('sf').checked;
+const steps=(sf&&d.sf)?d.sf[lang]:d.steps[lang];
+const u=new SpeechSynthesisUtterance(d.name[lang]+'. '+steps.join('. '));
+u.lang=lang==='hi'?'hi-IN':lang==='mr'?'mr-IN':'en-IN';speechSynthesis.speak(u)}
+const p=new URLSearchParams(location.search);if(p.get('to'))cur=p.get('to');
+if(p.get('lang'))lang=p.get('lang');if(p.get('sf')==='1')document.getElementById('sf').checked=true;
+setLang(lang);
+</script></body></html>
