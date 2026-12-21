@@ -1,203 +1,122 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="VPP Disha — QR campus guide prototype for VPPCOE&VA. Hindi, Marathi and English directions. Team Panda, QUASAR 5.0 PS-05.">
-<title>VPP Disha — Campus Guide (Prototype)</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VPP Disha QR campus guide prototype — Hindi, Marathi, English. Team Panda QUASAR 5.0 PS-05. Illustrative sample data.">
+<title>VPP Disha — Campus Guide</title><link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--navy:#0b2a4a;--orange:#ff7a00;--ink:#10243a;--muted:#46586c;--line:#d7e3f2;--green:#147a5c}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,'Noto Sans',sans-serif;background:#eef2f7;color:var(--ink);line-height:1.45}
-header{background:var(--navy);color:#fff;padding:18px 20px 14px;border-bottom:8px solid var(--orange)}
-.logo{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto}
-.mark{width:58px;height:58px;flex:0 0 58px}
-h1{margin:0;font-size:28px;letter-spacing:.5px}
-.tag{margin:2px 0 0;color:#ffd9b3;font-size:15px}
-main{max-width:640px;margin:0 auto;padding:18px}
-.here{background:#fff;border:2px solid var(--orange);border-radius:14px;padding:14px 16px;font-size:18px}
-.lang{display:flex;gap:8px;margin:14px 0}
-button{font-family:inherit}
-.lang button{flex:1;min-height:48px;padding:12px;border-radius:10px;border:2px solid var(--navy);background:#fff;font-size:17px;font-weight:bold;color:var(--navy);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
-label.sr{position:absolute;left:-9999px}
-#q{width:100%;min-height:52px;padding:14px;font-size:18px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink)}
-.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.dest button{min-height:64px;padding:14px 12px;border-radius:12px;border:none;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;text-align:left}
-.dest small{display:block;font-weight:normal;margin-top:3px}
-.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;background:#e6f4ee;border:2px solid var(--green);border-radius:12px;padding:13px 16px;font-size:16px;font-weight:bold;min-height:52px}
-.toggle input{width:26px;height:26px;flex:0 0 26px;margin:0;accent-color:var(--green)}
-.planned{display:inline-block;background:var(--orange);color:var(--navy);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:bold;vertical-align:middle}
-#route,section.card{background:#fff;border-radius:14px;padding:18px;margin-top:16px;border:2px solid var(--line)}
-#route h2,section.card h2{margin:0 0 10px;font-size:22px;color:var(--navy)}
-#route ol{margin:0;padding-left:24px;font-size:18px;line-height:1.55}
-.speak{width:100%;min-height:54px;margin-top:14px;padding:14px;border:none;border-radius:12px;background:var(--orange);color:var(--navy);font-size:18px;font-weight:bold;cursor:pointer}
-section.card p,section.card li{font-size:16px}
-section.card ul{margin:8px 0;padding-left:22px}
-.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.sw{border-radius:10px;padding:10px 12px;color:#fff;font-weight:bold;font-size:15px}
-.sw small{display:block;font-weight:normal}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--navy)}
-.foot{font-size:13px;color:var(--muted);text-align:center;margin:20px 0}
+:root{--navy:#0B2A4A;--orange:#FF7A00;--ink:#10243a;--muted:#46586c;--line:#d7e3f2;--green:#147A5C}
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans',Arial,sans-serif;background:#eef2f7;color:var(--ink);line-height:1.45}
+header{background:var(--navy);color:#fff;padding:16px 20px;border-bottom:8px solid var(--orange)}
+.wrap{max-width:680px;margin:0 auto}main{max-width:680px;margin:0 auto;padding:16px}
+.logo{display:flex;gap:14px;align-items:center}.mark{width:56px;height:56px}h1{margin:0;font-size:27px}.tag{margin:2px 0 0;color:#ffd9b3}
+.banner{background:#fff3e0;border:2px dashed var(--orange);color:var(--navy);border-radius:12px;padding:10px 14px;font-weight:bold}
+.here{background:#fff;border:2px solid var(--orange);border-radius:14px;padding:14px;margin-top:12px;font-size:18px}
+nav.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}button{font-family:inherit;cursor:pointer}
+nav.tabs button,.lang button{flex:1;min-height:48px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;font-weight:bold;font-size:16px;padding:10px}
+nav.tabs button[aria-current="page"],.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.lang{display:flex;gap:8px;margin:12px 0}#q{width:100%;min-height:52px;padding:14px;font-size:18px;border:2px solid var(--navy);border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cardbtn{min-height:68px;border:none;border-radius:12px;color:#fff;text-align:left;padding:14px;font-size:16px;font-weight:bold}
+.cardbtn small{display:block;font-weight:normal;margin-top:3px}.pic{font-size:20px;margin-right:6px}
+.toggle{display:flex;gap:10px;align-items:center;background:#e6f4ee;border:2px solid var(--green);border-radius:12px;padding:13px 16px;font-weight:bold;min-height:52px}
+.toggle input{width:26px;height:26px;accent-color:var(--green)}
+section.card,#route{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.speak{width:100%;min-height:54px;margin-top:14px;border:none;border-radius:12px;background:var(--orange);color:var(--navy);font-size:18px;font-weight:bold}
+ol{font-size:18px;line-height:1.6}.foot{text-align:center;color:var(--muted);font-size:13px;margin:20px 0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-@media (max-width:420px){.dest{grid-template-columns:1fr}h1{font-size:24px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">
-    <!-- VPP Disha master mark: gear teeth (institute emblem) + pediment roof + pillars + direction arrow -->
-    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="VPP Disha logo">
-      <circle cx="50" cy="50" r="46" fill="#ff7a00"/>
-      <g fill="#0b2a4a">
-        <path d="M50 14 L82 34 H18 Z"/>
-        <rect x="26" y="40" width="7" height="26"/><rect x="46.5" y="40" width="7" height="26"/><rect x="67" y="40" width="7" height="26"/>
-        <rect x="20" y="70" width="60" height="6"/>
-      </g>
-      <path d="M38 54 H58 M50 44 L62 54 L50 64" stroke="#ff7a00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div>
-      <h1>VPP DISHA</h1>
-      <p class="tag">One campus. One identity. One way.</p>
-    </div>
-  </div>
-</header>
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="wrap logo">
+<svg class="mark" viewBox="0 0 100 100" role="img" aria-label="VPP Disha logo"><circle cx="50" cy="50" r="46" fill="#FF7A00"/><g fill="#0B2A4A"><path d="M50 14 L82 34 H18 Z"/><rect x="26" y="40" width="7" height="26"/><rect x="46.5" y="40" width="7" height="26"/><rect x="67" y="40" width="7" height="26"/><rect x="20" y="70" width="60" height="6"/></g><path d="M38 54 H58 M50 44 L62 54 L50 64" stroke="#FF7A00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>VPP DISHA</h1><p class="tag">One campus. One identity. One way.</p></div></div></header>
 <main>
-  <div class="here">📍 <b id="here">You are here: Main Gate</b></div>
+<p class="banner" id="sample"></p>
+<div class="here">📍 <b id="here"></b></div>
+<div class="lang" role="group" aria-label="Language">
+<button id="l-en" aria-pressed="true" onclick="setLang('en')">English</button>
+<button id="l-hi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button>
+<button id="l-mr" aria-pressed="false" onclick="setLang('mr')">मराठी</button></div>
+<nav class="tabs" aria-label="Pages">
+<button data-view="home" onclick="view('home')"></button><button data-view="dept" onclick="view('dept')"></button>
+<button data-view="dir" onclick="view('dir')"></button><button data-view="map" onclick="view('map')"></button></nav>
 
-  <div class="lang" role="group" aria-label="Language / भाषा">
-    <button id="l-en" aria-pressed="true" onclick="setLang('en')">English</button>
-    <button id="l-hi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button>
-    <button id="l-mr" aria-pressed="false" onclick="setLang('mr')">मराठी</button>
-  </div>
+<div id="view-home">
+<label for="q" id="qlabel"></label><input id="q" type="search" autocomplete="off" oninput="renderDest()">
+<div class="grid" id="dest"></div><p id="noresult" hidden></p>
+</div>
+<div id="view-dept" hidden><div class="grid" id="depts"></div></div>
+<div id="view-dir" hidden>
+<label class="toggle"><input type="checkbox" id="sf" onchange="showRoute()"><span id="sflabel"></span></label>
+<div id="route" aria-live="polite"></div>
+<button class="speak" onclick="speak()">🔊 <span id="speaklabel"></span></button>
+<p id="voicenote" role="status"></p></div>
+<div id="view-map" hidden><section class="card"><h2 id="maptitle"></h2><div id="map"></div><p id="mapnote"></p></section></div>
 
-  <label class="sr" for="q">Search room or department</label>
-  <input id="q" type="search" placeholder="Search room / department…" oninput="filterDest()" autocomplete="off">
-
-  <div class="dest" id="dest"></div>
-  <p id="noresult" hidden>No match. Try “library”, “COMP” or “office”.</p>
-
-  <label class="toggle">
-    <input type="checkbox" id="sf" onchange="showRoute()">
-    <span>♿ <span id="sflabel">Step-free route only (lift, no stairs)</span> <span class="planned">planned</span></span>
-  </label>
-
-  <div id="route" aria-live="polite"></div>
-
-  <button class="speak" onclick="speak()">🔊 <span id="speaklabel">Listen to directions</span> <span class="planned">planned</span></button>
-
-  <section class="card" aria-labelledby="dept-h">
-    <h2 id="dept-h">Department colours</h2>
-    <p>Colours sampled from the institute emblem gear, darkened so white text passes WCAG AA (4.5:1 or better). Signal Orange <b>#FF7A00</b> always carries navy text (5.6:1) — never white on orange (2.6:1, fails).</p>
-    <div class="swatches">
-      <div class="sw" style="background:#1f3f7f">COMP<small>#1F3F7F · 10.1:1</small></div>
-      <div class="sw" style="background:#00689e">IT<small>#00689E · 6.1:1</small></div>
-      <div class="sw" style="background:#8e3570">AI&amp;DS<small>#8E3570 · 7.3:1</small></div>
-      <div class="sw" style="background:#007575">EXTC<small>#007575 · 5.5:1</small></div>
-      <div class="sw" style="background:#b02a2a">BFA<small>#B02A2A · 6.5:1</small></div>
-      <div class="sw" style="background:#5c7031">ASH<small>#5C7031 · 5.5:1</small></div>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="sign-h">
-    <h2 id="sign-h">Signage system</h2>
-    <p>Gateway → Building → Floor → Room, maximum 3 destinations per sign. Room plates carry raised text, Braille and a QR code to this guide.</p>
-    <table>
-      <tr><th scope="row">Room sign</th><td>Bottom edge 1400&nbsp;mm from floor, 50&nbsp;mm from door frame</td></tr>
-      <tr><th scope="row">Braille / tactile</th><td>900–1500&nbsp;mm, ideal centre 1050&nbsp;mm</td></tr>
-      <tr><th scope="row">Letter height</th><td>15&nbsp;mm at 2–3&nbsp;m · 25&nbsp;mm at 8&nbsp;m · 50&nbsp;mm at 15&nbsp;m</td></tr>
-      <tr><th scope="row">Contrast</th><td>70-point LRV difference, matt non-reflective finish</td></tr>
-      <tr><th scope="row">Overhead signs</th><td>Bottom edge minimum 2300&nbsp;mm above floor</td></tr>
-    </table>
-    <p><small>Values: Harmonised Guidelines and Standards for Universal Accessibility in India 2021 (MoHUA), Chapter 5.</small></p>
-  </section>
-
-  <section class="card" aria-labelledby="acc-h">
-    <h2 id="acc-h">Accessibility</h2>
-    <ul>
-      <li>Wheelchair users: step-free routes with lift <span class="planned">planned</span></li>
-      <li>Low vision / blind visitors: Braille + raised text on room plates, voice directions <span class="planned">planned</span></li>
-      <li>Language and literacy: Hindi / Marathi / English with pictograms and full words</li>
-      <li>Offline use after first load <span class="planned">planned</span></li>
-      <li>Large touch targets, visible focus, works with screen readers</li>
-    </ul>
-  </section>
-
-  <p class="foot">Prototype with labelled sample campus data (illustrative) · No login · Voice, offline and step-free features planned · Team Panda, QUASAR 5.0 PS-05 Design &amp; Branding</p>
+<section class="card"><h2 id="signh"></h2><p id="signp"></p>
+<table><tr><th>Room sign</th><td>Bottom 1400 mm, 50 mm from door frame</td></tr>
+<tr><th>Braille</th><td>900–1500 mm, ideal 1050 mm</td></tr>
+<tr><th>Letters</th><td>15 mm @2–3 m · 25 mm @8 m · 50 mm @15 m</td></tr></table>
+<p><small>Harmonised Guidelines 2021 (MoHUA) Ch.5</small></p></section>
+<p class="foot">Team Panda · QUASAR 5.0 PS-05 · Illustrative sample data · No login</p>
 </main>
 <script>
-const D=[
-{id:'comp',icon:'💻',color:'#1f3f7f',name:{en:'COMP — Computer Engg',hi:'COMP — कंप्यूटर विभाग',mr:'COMP — संगणक विभाग'},place:'Block A · Floor 2 · A-2-204',
- steps:{en:['Go straight towards Admin building','Follow the orange band →','Take stairs to Floor 2','Room A-2-204 on your left ✓'],
-        hi:['सीधे Admin building की ओर चलें','Orange band follow करें →','सीढ़ियों से Floor 2 पर जाएं','बाईं ओर Room A-2-204 ✓'],
-        mr:['सरळ Admin इमारतीकडे जा','Orange band follow करा →','पायऱ्यांनी Floor 2 वर जा','डावीकडे Room A-2-204 ✓']},
- sf:{en:['Go straight towards Admin building','Follow the green step-free band →','Take the lift to Floor 2','Room A-2-204 on your left ✓'],
-     hi:['सीधे Admin building की ओर चलें','Green step-free band follow करें →','Lift से Floor 2 पर जाएं','बाईं ओर Room A-2-204 ✓'],
-     mr:['सरळ Admin इमारतीकडे जा','Green step-free band follow करा →','Lift ने Floor 2 वर जा','डावीकडे Room A-2-204 ✓']}},
-{id:'it',icon:'{ }',color:'#00689e',name:{en:'IT — Information Technology',hi:'IT — सूचना प्रौद्योगिकी',mr:'IT — माहिती तंत्रज्ञान'},place:'Block A · Floor 3',
- steps:{en:['Go straight towards Admin building','Follow the IT colour band →','Take stairs to Floor 3','IT labs on your right ✓'],
-        hi:['सीधे Admin building की ओर चलें','IT colour band follow करें →','सीढ़ियों से Floor 3 पर जाएं','दाईं ओर IT labs ✓'],
-        mr:['सरळ Admin इमारतीकडे जा','IT colour band follow करा →','पायऱ्यांनी Floor 3 वर जा','उजवीकडे IT labs ✓']},sf:null},
-{id:'aids',icon:'◈',color:'#8e3570',name:{en:'AI&DS',hi:'AI&DS विभाग',mr:'AI&DS विभाग'},place:'Block B · Floor 2',
- steps:{en:['Follow the orange band towards Block B','Enter Block B, stairs to Floor 2','AI&DS rooms ahead ✓'],
-        hi:['Orange band से Block B की ओर चलें','Block B में सीढ़ियों से Floor 2','सामने AI&DS rooms ✓'],
-        mr:['Orange band ने Block B कडे जा','Block B मध्ये पायऱ्यांनी Floor 2','समोर AI&DS rooms ✓']},sf:null},
-{id:'extc',icon:'∿',color:'#007575',name:{en:'EXTC',hi:'EXTC विभाग',mr:'EXTC विभाग'},place:'Block B · Floor 3',
- steps:{en:['Follow the orange band towards Block B','Enter Block B, stairs to Floor 3','EXTC labs on your left ✓'],
-        hi:['Orange band से Block B की ओर चलें','Block B में सीढ़ियों से Floor 3','बाईं ओर EXTC labs ✓'],
-        mr:['Orange band ने Block B कडे जा','Block B मध्ये पायऱ्यांनी Floor 3','डावीकडे EXTC labs ✓']},sf:null},
-{id:'bfa',icon:'✎',color:'#b02a2a',name:{en:'BFA — Visual Arts',hi:'BFA — दृश्य कला',mr:'BFA — दृश्यकला'},place:'Visual Arts Block · Ground Floor',
- steps:{en:['Go straight past Admin building','Turn right at the BFA colour band','Studios on Ground Floor ✓'],
-        hi:['Admin building से आगे सीधे चलें','BFA colour band पर दाएं मुड़ें','Ground Floor पर studios ✓'],
-        mr:['Admin इमारतीपुढे सरळ जा','BFA colour band वर उजवीकडे वळा','Ground Floor वर studios ✓']},sf:null},
-{id:'ash',icon:'∑',color:'#5c7031',name:{en:'ASH — Applied Science',hi:'ASH — अनुप्रयुक्त विज्ञान',mr:'ASH — उपयोजित विज्ञान'},place:'Block A · Floor 1',
- steps:{en:['Go straight towards Admin building','Block A, stairs to Floor 1','ASH rooms ahead ✓'],
-        hi:['सीधे Admin building की ओर चलें','Block A, सीढ़ियों से Floor 1','सामने ASH rooms ✓'],
-        mr:['सरळ Admin इमारतीकडे जा','Block A, पायऱ्यांनी Floor 1','समोर ASH rooms ✓']},sf:null},
-{id:'lib',icon:'📚',color:'#147a5c',name:{en:'Library',hi:'पुस्तकालय',mr:'ग्रंथालय'},place:'Central Block · Ground Floor',
- steps:{en:['Go straight past Admin building','Turn left at the orange sign ↑','Library entrance facing the garden ✓'],
-        hi:['Admin building से आगे सीधे चलें','Orange sign पर बाएं मुड़ें ↑','बगीचे की ओर Library का प्रवेश ✓'],
-        mr:['Admin इमारतीपुढे सरळ जा','Orange sign वर डावीकडे वळा ↑','बागेकडे ग्रंथालयाचा प्रवेश ✓']},sf:null},
-{id:'office',icon:'🏛',color:'#0b2a4a',name:{en:'Office / Admin',hi:'कार्यालय',mr:'कार्यालय'},place:'Admin Block · Ground Floor',
- steps:{en:['Go straight from Main Gate','Admin building is the first building','Office counter on Ground Floor ✓'],
-        hi:['Main Gate से सीधे चलें','Admin पहली building है','Ground Floor पर office counter ✓'],
-        mr:['Main Gate पासून सरळ जा','Admin ही पहिली इमारत आहे','Ground Floor वर office counter ✓']},sf:null},
-{id:'canteen',icon:'🍽',color:'#8a4b00',name:{en:'Canteen',hi:'कैंटीन',mr:'कॅन्टीन'},place:'Near Block B · Ground Floor',
- steps:{en:['Follow orange band towards Block B','Turn right after Library','Canteen entrance with orange band ✓'],
-        hi:['Orange band से Block B की ओर चलें','Library के बाद दाएं मुड़ें','Orange band वाला Canteen प्रवेश ✓'],
-        mr:['Orange band ने Block B कडे जा','ग्रंथालयानंतर उजवीकडे वळा','Orange band असलेला कॅन्टीन प्रवेश ✓']},sf:null},
-{id:'help',icon:'?',color:'#46586c',name:{en:'Help Desk',hi:'सहायता केंद्र',mr:'मदत केंद्र'},place:'Main Gate · Security cabin',
- steps:{en:['You are at Main Gate','Help desk is at the security cabin ✓'],
-        hi:['आप Main Gate पर हैं','Security cabin पर help desk है ✓'],
-        mr:['तुम्ही Main Gate वर आहात','Security cabin वर मदत केंद्र आहे ✓']},sf:null}];
-let lang='en',cur='comp';
-const hereT={en:'You are here: Main Gate',hi:'आप यहाँ हैं: Main Gate',mr:'तुम्ही येथे आहात: Main Gate'};
-const sfT={en:'Step-free route only (lift, no stairs)',hi:'केवल step-free रास्ता (lift, सीढ़ियाँ नहीं)',mr:'फक्त step-free मार्ग (lift, पायऱ्या नाहीत)'};
-const spT={en:'Listen to directions',hi:'रास्ता सुनें',mr:'मार्ग ऐका'};
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderDest(){document.getElementById('dest').innerHTML=D.map(d=>
-`<button type="button" data-search="${esc((d.id+' '+d.name.en+' '+d.name.hi+' '+d.name.mr+' '+d.place).toLowerCase())}" style="background:${d.color}" onclick="cur='${d.id}';showRoute()">${esc(d.icon)} ${esc(d.name[lang])}<small>${esc(d.place)}</small></button>`).join('');filterDest()}
-function filterDest(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
-document.querySelectorAll('#dest button').forEach(b=>{const show=!q||b.dataset.search.includes(q);b.style.display=show?'':'none';if(show)n++});
-document.getElementById('noresult').hidden=n>0}
-function showRoute(){const d=D.find(x=>x.id===cur)||D[0];const sf=document.getElementById('sf').checked;
-const steps=(sf&&d.sf)?d.sf[lang]:d.steps[lang];
-document.getElementById('route').innerHTML=`<h2>${esc(d.icon)} ${esc(d.name[lang])}</h2><p><b>${esc(d.place)}</b>${sf?' · ♿ step-free (planned)':''}</p><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}
-function setLang(l){if(!['en','hi','mr'].includes(l))l='en';lang=l;document.documentElement.lang=l==='hi'?'hi':l==='mr'?'mr':'en';
-['en','hi','mr'].forEach(x=>document.getElementById('l-'+x).setAttribute('aria-pressed',x===l?'true':'false'));
-document.getElementById('here').textContent=hereT[l];document.getElementById('sflabel').textContent=sfT[l];
-document.getElementById('speaklabel').textContent=spT[l];renderDest();showRoute()}
-function speak(){if(!('speechSynthesis' in window))return;const d=D.find(x=>x.id===cur)||D[0];const sf=document.getElementById('sf').checked;
-const steps=(sf&&d.sf)?d.sf[lang]:d.steps[lang];speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(d.name[lang]+'. '+steps.join('. '));
-u.lang=lang==='hi'?'hi-IN':lang==='mr'?'mr-IN':'en-IN';speechSynthesis.speak(u)}
-const p=new URLSearchParams(location.search);
-if(p.get('to')&&D.some(d=>d.id===p.get('to')))cur=p.get('to');
-if(p.get('sf')==='1')document.getElementById('sf').checked=true;
-setLang(p.get('lang')||'en');
-</script>
-</body>
-</html>
+let DATA=null,lang='en',from='gate',cur='comp';
+const T={en:{sample:'Illustrative sample data — replace with blueprint / campus-walk data.',here:'You are here',home:'Search',dept:'Departments',dir:'Directions',map:'Campus Map',q:'Search room / department',ph:'Search room / department…',no:'No match. Try library, COMP or office.',sf:'♿ Step-free route only (lift, no stairs)',speak:'Listen to directions',mapnote:'Illustrative map, not to scale. Orange = route.',signh:'Signage system',signp:'Gateway → Building → Floor → Room, max 3 destinations per sign. Orange #FF7A00 always with navy text.',arrive:'You have arrived',noroute:'No step-free route in sample data. Ask Help Desk.',voicebad:'Voice for this language may not be available on this phone. Text directions still work.'},
+hi:{sample:'नमूना डेटा (illustrative) — blueprint / campus walk डेटा से बदलें।',here:'आप यहाँ हैं',home:'खोजें',dept:'विभाग',dir:'रास्ता',map:'परिसर नक्शा',q:'कक्ष / विभाग खोजें',ph:'कक्ष / विभाग खोजें…',no:'कोई मेल नहीं। library, COMP या office आज़माएं।',sf:'♿ केवल step-free रास्ता (lift, सीढ़ियाँ नहीं)',speak:'रास्ता सुनें',mapnote:'नमूना नक्शा, scale पर नहीं। Orange = रास्ता।',signh:'Signage प्रणाली',signp:'Gateway → Building → Floor → Room, प्रति sign अधिकतम 3 गंतव्य। Orange #FF7A00 पर हमेशा navy text।',arrive:'आप पहुँच गए',noroute:'नमूना डेटा में step-free रास्ता नहीं। सहायता केंद्र पूछें।',voicebad:'इस phone पर इस भाषा की आवाज़ उपलब्ध न हो सकती है। Text रास्ता काम करेगा।'},
+mr:{sample:'नमुना डेटा (illustrative) — blueprint / campus walk डेटाने बदला.',here:'तुम्ही येथे आहात',home:'शोधा',dept:'विभाग',dir:'मार्ग',map:'परिसर नकाशा',q:'खोली / विभाग शोधा',ph:'खोली / विभाग शोधा…',no:'जुळणी नाही. library, COMP किंवा office वापरून पहा.',sf:'♿ फक्त step-free मार्ग (lift, पायऱ्या नाहीत)',speak:'मार्ग ऐका',mapnote:'नमुना नकाशा, scale वर नाही. Orange = मार्ग.',signh:'Signage प्रणाली',signp:'Gateway → Building → Floor → Room, प्रति sign जास्तीत जास्त 3 ठिकाणे. Orange #FF7A00 वर नेहमी navy text.',arrive:'तुम्ही पोहोचलात',noroute:'नमुना डेटामध्ये step-free मार्ग नाही. मदत केंद्र विचारा.',voicebad:'या phone वर या भाषेचा आवाज उपलब्ध नसू शकतो. Text मार्ग काम करेल.'}};
+const PIC={code:'&lt;/&gt;',braces:'{ }',diamond:'◈',wave:'∿',pen:'✎',sigma:'∑'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const node=id=>DATA.nodes.find(n=>n.id===id), dept=id=>DATA.departments.find(d=>d.id===id);
+function route(stepFree){ // Dijkstra on JS route graph; stairs edges excluded when stepFree
+ const dist={[from]:0},prev={},Q=new Set(DATA.nodes.map(n=>n.id));
+ while(Q.size){let u=null,best=1e9;Q.forEach(x=>{if((dist[x]??1e9)<best){best=dist[x];u=x}});if(u===null)break;Q.delete(u);
+  DATA.edges.forEach(e=>{if(stepFree&&e.stairs)return;let v=e.a===u?e.b:e.b===u?e.a:null;if(!v||!Q.has(v))return;
+   if(best+1<(dist[v]??1e9)){dist[v]=best+1;prev[v]={u,e}}})}
+ const dest=DATA.destinations.find(d=>d.id===cur);let curNode=dest.node;if(dist[curNode]===undefined)return null;
+ const steps=[];while(curNode!==from){const p=prev[curNode];if(!p)break;steps.unshift(p.e);curNode=p.u}return steps}
+function view(v){['home','dept','dir','map'].forEach(x=>{document.getElementById('view-'+x).hidden=x!==v;
+ document.querySelector(`[data-view="${x}"]`).setAttribute('aria-current',x===v?'page':'false')});
+ if(v==='dir')showRoute();if(v==='map')drawMap()}
+function renderDest(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+ document.getElementById('dest').innerHTML=DATA.destinations.map(d=>{const dep=d.dept?dept(d.dept):null;
+  const search=(d.id+' '+d.name.en+' '+d.name.hi+' '+d.name.mr+' '+d.room).toLowerCase();
+  const show=!q||search.includes(q);if(show)n++;
+  return `<button class="cardbtn" style="background:${dep?dep.color:'#0B2A4A'};display:${show?'':'none'}" onclick="cur='${d.id}';view('dir')"><span class="pic">${dep?PIC[dep.icon]:'📍'}</span>${esc(d.name[lang])}<small>${esc(node(d.node).name[lang])} · ${esc(d.room)}</small></button>`}).join('');
+ document.getElementById('noresult').hidden=n>0;document.getElementById('noresult').textContent=T[lang].no}
+function renderDept(){document.getElementById('depts').innerHTML=DATA.departments.map(d=>
+ `<button class="cardbtn" style="background:${d.color}" onclick="cur='${d.id}';view('dir')"><span class="pic">${PIC[d.icon]}</span>${esc(d.code)}<small>${esc(d.name[lang])} · ${esc(d.color)}</small></button>`).join('')}
+function showRoute(){const d=DATA.destinations.find(x=>x.id===cur),sf=document.getElementById('sf').checked,r=route(sf);
+ document.getElementById('route').innerHTML=`<h2>${esc(d.name[lang])}</h2><p><b>${esc(node(d.node).name[lang])} · ${esc(d.room)}</b>${sf?' · ♿':''}</p>`+
+ (r?`<ol>${r.map(e=>`<li>${esc(e.label[lang])}</li>`).join('')}<li>${esc(T[lang].arrive)} ✓</li></ol>`:`<p>${esc(T[lang].noroute)}</p>`);drawMap()}
+function drawMap(){if(!DATA)return;const sf=document.getElementById('sf')?.checked,r=route(sf)||[];
+ const path=[from];let c=from;r.forEach(e=>{c=e.a===c?e.b:e.a;path.push(c)});
+ const pts=path.map(id=>{const n=node(id);return n.x*6+','+n.y*5}).join(' ');
+ document.getElementById('map').innerHTML=`<svg viewBox="0 0 600 500" width="100%" role="img" aria-label="Illustrative campus map">
+ ${DATA.edges.filter(e=>!e.stairs&&!e.lift).map(e=>{const a=node(e.a),b=node(e.b);return `<line x1="${a.x*6}" y1="${a.y*5}" x2="${b.x*6}" y2="${b.y*5}" stroke="#cbd8e8" stroke-width="8" stroke-linecap="round"/>`}).join('')}
+ <polyline points="${pts}" fill="none" stroke="#FF7A00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ ${DATA.nodes.map(n=>`<circle cx="${n.x*6}" cy="${n.y*5}" r="${n.id===from?13:9}" fill="${n.id===from?'#FF7A00':'#0B2A4A'}" stroke="#fff" stroke-width="3"/><text x="${n.x*6}" y="${n.y*5-16}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2A4A">${esc(n.name[lang])}</text>`).join('')}</svg>`}
+function setLang(l){lang=['en','hi','mr'].includes(l)?l:'en';document.documentElement.lang=lang;
+ ['en','hi','mr'].forEach(x=>document.getElementById('l-'+x).setAttribute('aria-pressed',x===lang?'true':'false'));
+ const t=T[lang];document.getElementById('sample').textContent='⚠ '+t.sample;
+ document.getElementById('here').textContent=t.here+': '+node(from).name[lang];
+ document.querySelector('[data-view="home"]').textContent=t.home;document.querySelector('[data-view="dept"]').textContent=t.dept;
+ document.querySelector('[data-view="dir"]').textContent=t.dir;document.querySelector('[data-view="map"]').textContent=t.map;
+ document.getElementById('qlabel').textContent=t.q;document.getElementById('q').placeholder=t.ph;
+ document.getElementById('sflabel').textContent=t.sf;document.getElementById('speaklabel').textContent=t.speak;
+ document.getElementById('maptitle').textContent=t.map;document.getElementById('mapnote').textContent=t.mapnote;
+ document.getElementById('signh').textContent=t.signh;document.getElementById('signp').textContent=t.signp;
+ renderDest();renderDept();showRoute()}
+function speak(){const note=document.getElementById('voicenote');
+ if(!('speechSynthesis' in window)){note.textContent=T[lang].voicebad;return}
+ const want=lang==='hi'?'hi-IN':lang==='mr'?'mr-IN':'en-IN',voices=speechSynthesis.getVoices();
+ const v=voices.find(x=>x.lang===want)||voices.find(x=>x.lang.startsWith(want.slice(0,2)));
+ note.textContent=v?'':T[lang].voicebad;
+ const d=DATA.destinations.find(x=>x.id===cur),r=route(document.getElementById('sf').checked)||[];
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.name[lang]+'. '+r.map(e=>e.label[lang]).join('. ')+'. '+T[lang].arrive);
+ u.lang=want;if(v)u.voice=v;speechSynthesis.speak(u)}
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;const p=new URLSearchParams(location.search);
+ if(p.get('from')&&node(p.get('from')))from=p.get('from');
+ if(p.get('to')&&DATA.destinations.some(x=>x.id===p.get('to')))cur=p.get('to');
+ if(p.get('sf')==='1')document.getElementById('sf').checked=true;
+ setLang(p.get('lang')||'en');view(p.get('to')?'dir':'home')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
