@@ -8,7 +8,8 @@
     "en": "Computer Engineering",
     "hi": "Computer Engineering",
     "mr": "Computer Engineering"
-   }
+   },
+   "icon": "code"
   },
   {
    "id": "it",
@@ -18,7 +19,8 @@
     "en": "Information Technology",
     "hi": "Information Technology",
     "mr": "Information Technology"
-   }
+   },
+   "icon": "braces"
   },
   {
    "id": "aiml",
@@ -28,7 +30,8 @@
     "en": "CSE (AI & ML)",
     "hi": "CSE (AI & ML)",
     "mr": "CSE (AI & ML)"
-   }
+   },
+   "icon": "diamond"
   },
   {
    "id": "ecs",
@@ -38,7 +41,8 @@
     "en": "Electronics & Computer Science",
     "hi": "Electronics & Computer Science",
     "mr": "Electronics & Computer Science"
-   }
+   },
+   "icon": "chip"
   },
   {
    "id": "mech",
@@ -48,7 +52,8 @@
     "en": "Mechatronics",
     "hi": "Mechatronics",
     "mr": "Mechatronics"
-   }
+   },
+   "icon": "gear"
   },
   {
    "id": "extc",
@@ -58,7 +63,8 @@
     "en": "Electronics & Telecommunication",
     "hi": "Electronics & Telecommunication",
     "mr": "Electronics & Telecommunication"
-   }
+   },
+   "icon": "wave"
   },
   {
    "id": "bfa",
@@ -68,7 +74,8 @@
     "en": "Bachelor of Fine Arts",
     "hi": "Bachelor of Fine Arts",
     "mr": "Bachelor of Fine Arts"
-   }
+   },
+   "icon": "pen"
   },
   {
    "id": "hbs",
@@ -78,7 +85,8 @@
     "en": "Humanities & Basic Sciences",
     "hi": "Humanities & Basic Sciences",
     "mr": "Humanities & Basic Sciences"
-   }
+   },
+   "icon": "sigma"
   }
  ],
  "destinations": [
@@ -441,7 +449,7 @@
  ],
  "meta": {
   "illustrative": true,
-  "version": 3,
+  "version": 4,
   "note": "Sample data only. 8 units corrected from admissions programmes + HBS. Replace with blueprint/campus-walk data."
  },
  "nodes": [
