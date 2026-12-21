@@ -1,1 +1,614 @@
-{"departments":[{"code":"COMP","color":"#1F3F7F","icon":"code","id":"comp","name":{"en":"Computer Engineering","hi":"कंप्यूटर विभाग","mr":"संगणक विभाग"}},{"code":"IT","color":"#00689E","icon":"braces","id":"it","name":{"en":"Information Technology","hi":"सूचना प्रौद्योगिकी","mr":"माहिती तंत्रज्ञान"}},{"code":"AI&DS","color":"#8E3570","icon":"diamond","id":"aids","name":{"en":"AI & Data Science","hi":"AI व डेटा साइंस","mr":"AI व डेटा सायन्स"}},{"code":"EXTC","color":"#007575","icon":"wave","id":"extc","name":{"en":"Electronics & Telecommunication","hi":"इलेक्ट्रॉनिक्स व दूरसंचार","mr":"इलेक्ट्रॉनिक्स व दूरसंचार"}},{"code":"BFA","color":"#B02A2A","icon":"pen","id":"bfa","name":{"en":"Visual Arts","hi":"दृश्य कला","mr":"दृश्यकला"}},{"code":"ASH","color":"#5C7031","icon":"sigma","id":"ash","name":{"en":"Applied Science & Humanities","hi":"अनुप्रयुक्त विज्ञान","mr":"उपयोजित विज्ञान"}}],"destinations":[{"dept":"comp","id":"comp","name":{"en":"COMP Lab A-2-204","hi":"COMP प्रयोगशाला A-2-204","mr":"COMP प्रयोगशाळा A-2-204"},"node":"blockA-2","room":"A-2-204"},{"dept":"it","id":"it","name":{"en":"IT Labs","hi":"IT प्रयोगशालाएं","mr":"IT प्रयोगशाळा"},"node":"blockA-3","room":"A-3"},{"dept":"aids","id":"aids","name":{"en":"AI&DS Rooms","hi":"AI&DS कक्ष","mr":"AI&DS खोल्या"},"node":"blockB-2","room":"B-2"},{"dept":"extc","id":"extc","name":{"en":"EXTC Labs","hi":"EXTC प्रयोगशालाएं","mr":"EXTC प्रयोगशाळा"},"node":"blockB-3","room":"B-3"},{"dept":"bfa","id":"bfa","name":{"en":"BFA Studios","hi":"BFA स्टूडियो","mr":"BFA स्टुडिओ"},"node":"bfa-g","room":"Ground"},{"dept":"ash","id":"ash","name":{"en":"ASH Rooms","hi":"ASH कक्ष","mr":"ASH खोल्या"},"node":"blockA-1","room":"A-1"},{"dept":null,"id":"library","name":{"en":"Library","hi":"पुस्तकालय","mr":"ग्रंथालय"},"node":"library","room":"Ground"},{"dept":null,"id":"office","name":{"en":"Office / Admin","hi":"कार्यालय","mr":"कार्यालय"},"node":"admin","room":"Ground"},{"dept":null,"id":"canteen","name":{"en":"Canteen","hi":"कैंटीन","mr":"कॅन्टीन"},"node":"canteen","room":"Ground"},{"dept":null,"id":"help","name":{"en":"Help Desk","hi":"सहायता केंद्र","mr":"मदत केंद्र"},"node":"help","room":"Gate"},{"dept":null,"id":"wc-a","name":{"en":"Toilets Block A","hi":"शौचालय ब्लॉक A","mr":"स्वच्छतागृह ब्लॉक A"},"node":"wc-a","room":"Ground"},{"dept":null,"id":"wc-b","name":{"en":"Toilets Block B","hi":"शौचालय ब्लॉक B","mr":"स्वच्छतागृह ब्लॉक B"},"node":"wc-b","room":"Ground"}],"edges":[{"a":"gate","b":"help","label":{"en":"Help desk at security cabin","hi":"सुरक्षा केबिन पर सहायता केंद्र","mr":"सुरक्षा केबिनवर मदत केंद्र"},"stepFree":true},{"a":"gate","b":"admin","label":{"en":"Go straight to Admin building","hi":"सीधे कार्यालय भवन जाएं","mr":"सरळ कार्यालय इमारतीकडे जा"},"stepFree":true},{"a":"admin","b":"library","label":{"en":"Turn left towards garden / Library","hi":"बगीचे / पुस्तकालय की ओर बाएं मुड़ें","mr":"बाग / ग्रंथालयाकडे डावीकडे वळा"},"stepFree":true},{"a":"admin","b":"canteen","label":{"en":"Follow orange band towards Canteen","hi":"Orange band से कैंटीन की ओर जाएं","mr":"Orange band ने कॅन्टीनकडे जा"},"stepFree":true},{"a":"admin","b":"blockA-g","label":{"en":"Follow Block A colour band","hi":"ब्लॉक A colour band follow करें","mr":"ब्लॉक A colour band follow करा"},"stepFree":true},{"a":"admin","b":"blockB-g","label":{"en":"Follow orange band to Block B","hi":"Orange band से ब्लॉक B जाएं","mr":"Orange band ने ब्लॉक B कडे जा"},"stepFree":true},{"a":"blockB-g","b":"bfa-g","label":{"en":"Turn right at BFA colour band","hi":"BFA colour band पर दाएं मुड़ें","mr":"BFA colour band वर उजवीकडे वळा"},"stepFree":true},{"a":"blockA-g","b":"wc-a","label":{"en":"Toilets beside Block A entrance","hi":"ब्लॉक A प्रवेश के पास शौचालय","mr":"ब्लॉक A प्रवेशाजवळ स्वच्छतागृह"},"stepFree":true},{"a":"blockB-g","b":"wc-b","label":{"en":"Toilets beside Block B entrance","hi":"ब्लॉक B प्रवेश के पास शौचालय","mr":"ब्लॉक B प्रवेशाजवळ स्वच्छतागृह"},"stepFree":true},{"a":"blockA-g","b":"blockA-1","label":{"en":"Take stairs to Floor 1","hi":"सीढ़ियों से तल 1 जाएं","mr":"पायऱ्यांनी मजला 1 वर जा"},"stairs":true,"stepFree":false},{"a":"blockA-1","b":"blockA-2","label":{"en":"Take stairs to Floor 2","hi":"सीढ़ियों से तल 2 जाएं","mr":"पायऱ्यांनी मजला 2 वर जा"},"stairs":true,"stepFree":false},{"a":"blockA-2","b":"blockA-3","label":{"en":"Take stairs to Floor 3","hi":"सीढ़ियों से तल 3 जाएं","mr":"पायऱ्यांनी मजला 3 वर जा"},"stairs":true,"stepFree":false},{"a":"blockA-g","b":"blockA-1","label":{"en":"Take lift to Floor 1","hi":"Lift से तल 1 जाएं","mr":"Lift ने मजला 1 वर जा"},"lift":true,"stepFree":true},{"a":"blockA-1","b":"blockA-2","label":{"en":"Take lift to Floor 2","hi":"Lift से तल 2 जाएं","mr":"Lift ने मजला 2 वर जा"},"lift":true,"stepFree":true},{"a":"blockA-2","b":"blockA-3","label":{"en":"Take lift to Floor 3","hi":"Lift से तल 3 जाएं","mr":"Lift ने मजला 3 वर जा"},"lift":true,"stepFree":true},{"a":"blockB-g","b":"blockB-2","label":{"en":"Take stairs to Floor 2","hi":"सीढ़ियों से तल 2 जाएं","mr":"पायऱ्यांनी मजला 2 वर जा"},"stairs":true,"stepFree":false},{"a":"blockB-2","b":"blockB-3","label":{"en":"Take stairs to Floor 3","hi":"सीढ़ियों से तल 3 जाएं","mr":"पायऱ्यांनी मजला 3 वर जा"},"stairs":true,"stepFree":false},{"a":"blockB-g","b":"blockB-2","label":{"en":"Take lift to Floor 2","hi":"Lift से तल 2 जाएं","mr":"Lift ने मजला 2 वर जा"},"lift":true,"stepFree":true},{"a":"blockB-2","b":"blockB-3","label":{"en":"Take lift to Floor 3","hi":"Lift से तल 3 जाएं","mr":"Lift ने मजला 3 वर जा"},"lift":true,"stepFree":true}],"meta":{"illustrative":true,"note":"Sample campus data only. Replace with blueprint / campus-walk data: buildings, floors, rooms, lifts, toilets.","version":2},"nodes":[{"id":"gate","name":{"en":"Main Gate","hi":"मुख्य द्वार","mr":"मुख्य द्वार"},"type":"entrance","x":50,"y":92},{"id":"help","name":{"en":"Help Desk","hi":"सहायता केंद्र","mr":"मदत केंद्र"},"type":"help","x":38,"y":88},{"id":"admin","name":{"en":"Admin / Office","hi":"कार्यालय","mr":"कार्यालय"},"type":"building","x":50,"y":72},{"id":"library","name":{"en":"Library","hi":"पुस्तकालय","mr":"ग्रंथालय"},"type":"facility","x":28,"y":58},{"id":"canteen","name":{"en":"Canteen","hi":"कैंटीन","mr":"कॅन्टीन"},"type":"facility","x":74,"y":58},{"id":"blockA-g","name":{"en":"Block A Ground","hi":"ब्लॉक A भूतल","mr":"ब्लॉक A तळमजला"},"type":"floor","x":34,"y":42},{"id":"blockA-1","name":{"en":"Block A Floor 1","hi":"ब्लॉक A तल 1","mr":"ब्लॉक A मजला 1"},"type":"floor","x":34,"y":34},{"id":"blockA-2","name":{"en":"Block A Floor 2","hi":"ब्लॉक A तल 2","mr":"ब्लॉक A मजला 2"},"type":"floor","x":34,"y":26},{"id":"blockA-3","name":{"en":"Block A Floor 3","hi":"ब्लॉक A तल 3","mr":"ब्लॉक A मजला 3"},"type":"floor","x":34,"y":18},{"id":"blockB-g","name":{"en":"Block B Ground","hi":"ब्लॉक B भूतल","mr":"ब्लॉक B तळमजला"},"type":"floor","x":68,"y":42},{"id":"blockB-2","name":{"en":"Block B Floor 2","hi":"ब्लॉक B तल 2","mr":"ब्लॉक B मजला 2"},"type":"floor","x":68,"y":26},{"id":"blockB-3","name":{"en":"Block B Floor 3","hi":"ब्लॉक B तल 3","mr":"ब्लॉक B मजला 3"},"type":"floor","x":68,"y":18},{"id":"bfa-g","name":{"en":"Visual Arts Ground","hi":"दृश्य कला भूतल","mr":"दृश्यकला तळमजला"},"type":"floor","x":84,"y":38},{"id":"wc-a","name":{"en":"Toilets Block A","hi":"शौचालय ब्लॉक A","mr":"स्वच्छतागृह ब्लॉक A"},"type":"toilet","x":22,"y":42},{"id":"wc-b","name":{"en":"Toilets Block B","hi":"शौचालय ब्लॉक B","mr":"स्वच्छतागृह ब्लॉक B"},"type":"toilet","x":80,"y":42}]}
+{
+ "departments": [
+  {
+   "id": "comp",
+   "code": "COMP",
+   "color": "#1F3F7F",
+   "name": {
+    "en": "Computer Engineering",
+    "hi": "Computer Engineering",
+    "mr": "Computer Engineering"
+   }
+  },
+  {
+   "id": "it",
+   "code": "IT",
+   "color": "#00689E",
+   "name": {
+    "en": "Information Technology",
+    "hi": "Information Technology",
+    "mr": "Information Technology"
+   }
+  },
+  {
+   "id": "aiml",
+   "code": "AIML",
+   "color": "#8E3570",
+   "name": {
+    "en": "CSE (AI & ML)",
+    "hi": "CSE (AI & ML)",
+    "mr": "CSE (AI & ML)"
+   }
+  },
+  {
+   "id": "ecs",
+   "code": "ECS",
+   "color": "#5B4A8A",
+   "name": {
+    "en": "Electronics & Computer Science",
+    "hi": "Electronics & Computer Science",
+    "mr": "Electronics & Computer Science"
+   }
+  },
+  {
+   "id": "mech",
+   "code": "MECH",
+   "color": "#A64B00",
+   "name": {
+    "en": "Mechatronics",
+    "hi": "Mechatronics",
+    "mr": "Mechatronics"
+   }
+  },
+  {
+   "id": "extc",
+   "code": "EXTC",
+   "color": "#007575",
+   "name": {
+    "en": "Electronics & Telecommunication",
+    "hi": "Electronics & Telecommunication",
+    "mr": "Electronics & Telecommunication"
+   }
+  },
+  {
+   "id": "bfa",
+   "code": "BFA",
+   "color": "#B02A2A",
+   "name": {
+    "en": "Bachelor of Fine Arts",
+    "hi": "Bachelor of Fine Arts",
+    "mr": "Bachelor of Fine Arts"
+   }
+  },
+  {
+   "id": "hbs",
+   "code": "HBS",
+   "color": "#5C7031",
+   "name": {
+    "en": "Humanities & Basic Sciences",
+    "hi": "Humanities & Basic Sciences",
+    "mr": "Humanities & Basic Sciences"
+   }
+  }
+ ],
+ "destinations": [
+  {
+   "dept": "comp",
+   "id": "comp",
+   "name": {
+    "en": "COMP Lab A-2-204",
+    "hi": "COMP प्रयोगशाला A-2-204",
+    "mr": "COMP प्रयोगशाळा A-2-204"
+   },
+   "node": "blockA-2",
+   "room": "A-2-204"
+  },
+  {
+   "dept": "it",
+   "id": "it",
+   "name": {
+    "en": "IT Labs",
+    "hi": "IT प्रयोगशालाएं",
+    "mr": "IT प्रयोगशाळा"
+   },
+   "node": "blockA-3",
+   "room": "A-3"
+  },
+  {
+   "dept": "aiml",
+   "id": "aiml",
+   "name": {
+    "en": "CSE (AI & ML) Rooms",
+    "hi": "CSE (AI & ML) कक्ष",
+    "mr": "CSE (AI & ML) खोल्या"
+   },
+   "node": "blockB-2",
+   "room": "B-2"
+  },
+  {
+   "dept": "extc",
+   "id": "extc",
+   "name": {
+    "en": "EXTC Labs",
+    "hi": "EXTC प्रयोगशालाएं",
+    "mr": "EXTC प्रयोगशाळा"
+   },
+   "node": "blockB-3",
+   "room": "B-3"
+  },
+  {
+   "dept": "bfa",
+   "id": "bfa",
+   "name": {
+    "en": "BFA Studios",
+    "hi": "BFA स्टूडियो",
+    "mr": "BFA स्टुडिओ"
+   },
+   "node": "bfa-g",
+   "room": "Ground"
+  },
+  {
+   "dept": "hbs",
+   "id": "hbs",
+   "name": {
+    "en": "HBS Rooms",
+    "hi": "HBS कक्ष",
+    "mr": "HBS खोल्या"
+   },
+   "node": "blockA-1",
+   "room": "A-1"
+  },
+  {
+   "dept": null,
+   "id": "library",
+   "name": {
+    "en": "Library",
+    "hi": "पुस्तकालय",
+    "mr": "ग्रंथालय"
+   },
+   "node": "library",
+   "room": "Ground"
+  },
+  {
+   "dept": null,
+   "id": "office",
+   "name": {
+    "en": "Office / Admin",
+    "hi": "कार्यालय",
+    "mr": "कार्यालय"
+   },
+   "node": "admin",
+   "room": "Ground"
+  },
+  {
+   "dept": null,
+   "id": "canteen",
+   "name": {
+    "en": "Canteen",
+    "hi": "कैंटीन",
+    "mr": "कॅन्टीन"
+   },
+   "node": "canteen",
+   "room": "Ground"
+  },
+  {
+   "dept": null,
+   "id": "help",
+   "name": {
+    "en": "Help Desk",
+    "hi": "सहायता केंद्र",
+    "mr": "मदत केंद्र"
+   },
+   "node": "help",
+   "room": "Gate"
+  },
+  {
+   "dept": null,
+   "id": "wc-a",
+   "name": {
+    "en": "Toilets Block A",
+    "hi": "शौचालय ब्लॉक A",
+    "mr": "स्वच्छतागृह ब्लॉक A"
+   },
+   "node": "wc-a",
+   "room": "Ground"
+  },
+  {
+   "dept": null,
+   "id": "wc-b",
+   "name": {
+    "en": "Toilets Block B",
+    "hi": "शौचालय ब्लॉक B",
+    "mr": "स्वच्छतागृह ब्लॉक B"
+   },
+   "node": "wc-b",
+   "room": "Ground"
+  },
+  {
+   "dept": "ecs",
+   "id": "ecs",
+   "name": {
+    "en": "ECS Labs",
+    "hi": "ECS प्रयोगशालाएं",
+    "mr": "ECS प्रयोगशाळा"
+   },
+   "node": "blockB-2",
+   "room": "B-2"
+  },
+  {
+   "dept": "mech",
+   "id": "mech",
+   "name": {
+    "en": "Mechatronics Labs",
+    "hi": "Mechatronics प्रयोगशालाएं",
+    "mr": "Mechatronics प्रयोगशाळा"
+   },
+   "node": "blockB-g",
+   "room": "Ground"
+  }
+ ],
+ "edges": [
+  {
+   "a": "gate",
+   "b": "help",
+   "label": {
+    "en": "Help desk at security cabin",
+    "hi": "सुरक्षा केबिन पर सहायता केंद्र",
+    "mr": "सुरक्षा केबिनवर मदत केंद्र"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "gate",
+   "b": "admin",
+   "label": {
+    "en": "Go straight to Admin building",
+    "hi": "सीधे कार्यालय भवन जाएं",
+    "mr": "सरळ कार्यालय इमारतीकडे जा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "admin",
+   "b": "library",
+   "label": {
+    "en": "Turn left towards garden / Library",
+    "hi": "बगीचे / पुस्तकालय की ओर बाएं मुड़ें",
+    "mr": "बाग / ग्रंथालयाकडे डावीकडे वळा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "admin",
+   "b": "canteen",
+   "label": {
+    "en": "Follow orange band towards Canteen",
+    "hi": "Orange band से कैंटीन की ओर जाएं",
+    "mr": "Orange band ने कॅन्टीनकडे जा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "admin",
+   "b": "blockA-g",
+   "label": {
+    "en": "Follow Block A colour band",
+    "hi": "ब्लॉक A colour band follow करें",
+    "mr": "ब्लॉक A colour band follow करा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "admin",
+   "b": "blockB-g",
+   "label": {
+    "en": "Follow orange band to Block B",
+    "hi": "Orange band से ब्लॉक B जाएं",
+    "mr": "Orange band ने ब्लॉक B कडे जा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "blockB-g",
+   "b": "bfa-g",
+   "label": {
+    "en": "Turn right at BFA colour band",
+    "hi": "BFA colour band पर दाएं मुड़ें",
+    "mr": "BFA colour band वर उजवीकडे वळा"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "blockA-g",
+   "b": "wc-a",
+   "label": {
+    "en": "Toilets beside Block A entrance",
+    "hi": "ब्लॉक A प्रवेश के पास शौचालय",
+    "mr": "ब्लॉक A प्रवेशाजवळ स्वच्छतागृह"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "blockB-g",
+   "b": "wc-b",
+   "label": {
+    "en": "Toilets beside Block B entrance",
+    "hi": "ब्लॉक B प्रवेश के पास शौचालय",
+    "mr": "ब्लॉक B प्रवेशाजवळ स्वच्छतागृह"
+   },
+   "stepFree": true
+  },
+  {
+   "a": "blockA-g",
+   "b": "blockA-1",
+   "label": {
+    "en": "Take stairs to Floor 1",
+    "hi": "सीढ़ियों से तल 1 जाएं",
+    "mr": "पायऱ्यांनी मजला 1 वर जा"
+   },
+   "stairs": true,
+   "stepFree": false
+  },
+  {
+   "a": "blockA-1",
+   "b": "blockA-2",
+   "label": {
+    "en": "Take stairs to Floor 2",
+    "hi": "सीढ़ियों से तल 2 जाएं",
+    "mr": "पायऱ्यांनी मजला 2 वर जा"
+   },
+   "stairs": true,
+   "stepFree": false
+  },
+  {
+   "a": "blockA-2",
+   "b": "blockA-3",
+   "label": {
+    "en": "Take stairs to Floor 3",
+    "hi": "सीढ़ियों से तल 3 जाएं",
+    "mr": "पायऱ्यांनी मजला 3 वर जा"
+   },
+   "stairs": true,
+   "stepFree": false
+  },
+  {
+   "a": "blockA-g",
+   "b": "blockA-1",
+   "label": {
+    "en": "Take lift to Floor 1",
+    "hi": "Lift से तल 1 जाएं",
+    "mr": "Lift ने मजला 1 वर जा"
+   },
+   "lift": true,
+   "stepFree": true
+  },
+  {
+   "a": "blockA-1",
+   "b": "blockA-2",
+   "label": {
+    "en": "Take lift to Floor 2",
+    "hi": "Lift से तल 2 जाएं",
+    "mr": "Lift ने मजला 2 वर जा"
+   },
+   "lift": true,
+   "stepFree": true
+  },
+  {
+   "a": "blockA-2",
+   "b": "blockA-3",
+   "label": {
+    "en": "Take lift to Floor 3",
+    "hi": "Lift से तल 3 जाएं",
+    "mr": "Lift ने मजला 3 वर जा"
+   },
+   "lift": true,
+   "stepFree": true
+  },
+  {
+   "a": "blockB-g",
+   "b": "blockB-2",
+   "label": {
+    "en": "Take stairs to Floor 2",
+    "hi": "सीढ़ियों से तल 2 जाएं",
+    "mr": "पायऱ्यांनी मजला 2 वर जा"
+   },
+   "stairs": true,
+   "stepFree": false
+  },
+  {
+   "a": "blockB-2",
+   "b": "blockB-3",
+   "label": {
+    "en": "Take stairs to Floor 3",
+    "hi": "सीढ़ियों से तल 3 जाएं",
+    "mr": "पायऱ्यांनी मजला 3 वर जा"
+   },
+   "stairs": true,
+   "stepFree": false
+  },
+  {
+   "a": "blockB-g",
+   "b": "blockB-2",
+   "label": {
+    "en": "Take lift to Floor 2",
+    "hi": "Lift से तल 2 जाएं",
+    "mr": "Lift ने मजला 2 वर जा"
+   },
+   "lift": true,
+   "stepFree": true
+  },
+  {
+   "a": "blockB-2",
+   "b": "blockB-3",
+   "label": {
+    "en": "Take lift to Floor 3",
+    "hi": "Lift से तल 3 जाएं",
+    "mr": "Lift ने मजला 3 वर जा"
+   },
+   "lift": true,
+   "stepFree": true
+  }
+ ],
+ "meta": {
+  "illustrative": true,
+  "version": 3,
+  "note": "Sample data only. 8 units corrected from admissions programmes + HBS. Replace with blueprint/campus-walk data."
+ },
+ "nodes": [
+  {
+   "id": "gate",
+   "name": {
+    "en": "Main Gate",
+    "hi": "मुख्य द्वार",
+    "mr": "मुख्य द्वार"
+   },
+   "type": "entrance",
+   "x": 50,
+   "y": 92
+  },
+  {
+   "id": "help",
+   "name": {
+    "en": "Help Desk",
+    "hi": "सहायता केंद्र",
+    "mr": "मदत केंद्र"
+   },
+   "type": "help",
+   "x": 38,
+   "y": 88
+  },
+  {
+   "id": "admin",
+   "name": {
+    "en": "Admin / Office",
+    "hi": "कार्यालय",
+    "mr": "कार्यालय"
+   },
+   "type": "building",
+   "x": 50,
+   "y": 72
+  },
+  {
+   "id": "library",
+   "name": {
+    "en": "Library",
+    "hi": "पुस्तकालय",
+    "mr": "ग्रंथालय"
+   },
+   "type": "facility",
+   "x": 28,
+   "y": 58
+  },
+  {
+   "id": "canteen",
+   "name": {
+    "en": "Canteen",
+    "hi": "कैंटीन",
+    "mr": "कॅन्टीन"
+   },
+   "type": "facility",
+   "x": 74,
+   "y": 58
+  },
+  {
+   "id": "blockA-g",
+   "name": {
+    "en": "Block A Ground",
+    "hi": "ब्लॉक A भूतल",
+    "mr": "ब्लॉक A तळमजला"
+   },
+   "type": "floor",
+   "x": 34,
+   "y": 42
+  },
+  {
+   "id": "blockA-1",
+   "name": {
+    "en": "Block A Floor 1",
+    "hi": "ब्लॉक A तल 1",
+    "mr": "ब्लॉक A मजला 1"
+   },
+   "type": "floor",
+   "x": 34,
+   "y": 34
+  },
+  {
+   "id": "blockA-2",
+   "name": {
+    "en": "Block A Floor 2",
+    "hi": "ब्लॉक A तल 2",
+    "mr": "ब्लॉक A मजला 2"
+   },
+   "type": "floor",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "id": "blockA-3",
+   "name": {
+    "en": "Block A Floor 3",
+    "hi": "ब्लॉक A तल 3",
+    "mr": "ब्लॉक A मजला 3"
+   },
+   "type": "floor",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "id": "blockB-g",
+   "name": {
+    "en": "Block B Ground",
+    "hi": "ब्लॉक B भूतल",
+    "mr": "ब्लॉक B तळमजला"
+   },
+   "type": "floor",
+   "x": 68,
+   "y": 42
+  },
+  {
+   "id": "blockB-2",
+   "name": {
+    "en": "Block B Floor 2",
+    "hi": "ब्लॉक B तल 2",
+    "mr": "ब्लॉक B मजला 2"
+   },
+   "type": "floor",
+   "x": 68,
+   "y": 26
+  },
+  {
+   "id": "blockB-3",
+   "name": {
+    "en": "Block B Floor 3",
+    "hi": "ब्लॉक B तल 3",
+    "mr": "ब्लॉक B मजला 3"
+   },
+   "type": "floor",
+   "x": 68,
+   "y": 18
+  },
+  {
+   "id": "bfa-g",
+   "name": {
+    "en": "Visual Arts Ground",
+    "hi": "दृश्य कला भूतल",
+    "mr": "दृश्यकला तळमजला"
+   },
+   "type": "floor",
+   "x": 84,
+   "y": 38
+  },
+  {
+   "id": "wc-a",
+   "name": {
+    "en": "Toilets Block A",
+    "hi": "शौचालय ब्लॉक A",
+    "mr": "स्वच्छतागृह ब्लॉक A"
+   },
+   "type": "toilet",
+   "x": 22,
+   "y": 42
+  },
+  {
+   "id": "wc-b",
+   "name": {
+    "en": "Toilets Block B",
+    "hi": "शौचालय ब्लॉक B",
+    "mr": "स्वच्छतागृह ब्लॉक B"
+   },
+   "type": "toilet",
+   "x": 80,
+   "y": 42
+  }
+ ]
+}
